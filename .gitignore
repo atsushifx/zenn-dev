@@ -15,12 +15,13 @@
 !**/LICENSE*
 !**/CONTRIBUTING*
 
+# Allow version up documents
+!**/CHANGELOG*
+!**/Release-Note*
+
 # Allow .github directories
 !.github/
 !.github/**
-
-# Allow other ignore
-!*ignore
 
 # Allow editorconfig
 !**/.editorconfig
@@ -30,20 +31,22 @@
 
 
 ## Root configs
+# allow on ext
+!*.json
+!*.jsonc
+!*.yaml
+!*.yml
+!*rc
+!*spec
+
+# allow pnpm packages
 !**/package.json
 !**/pnpm-lock.yaml
-!**/renovate.json
-!**/lefthook.yml
-!**/dprint.jsonc
-!**/.shellspec
-!**/.mcp.json
-!**/CHANGELOG.*
-!**/Release-Note.*
 
-## Project directories
+## Project general directories, configs, scripts
 # config files
 !configs/
-!configs/**
+!configs/**/
 !configs/**/*.json
 !configs/**/*.yml
 !configs/**/*.yaml
@@ -52,67 +55,82 @@
 !configs/**/*.js
 !configs/**/*.mjs
 
-# runners & scripts
+## Scripts
+# runners (for pnpm scripts)
 !/runners
-!/runners/**
+!/runners/**/
 !/runners/**/*.sh
+!/runners/**/*.ts
+
+# scripts (develop environment, ...)
 !/scripts
-!/scripts/**
+!/scripts/libs
+!/scripts/**/
 !/scripts/**/*.sh
 !/scripts/**/*.ts
 
 ## AI Agents
-# General
+# AI Agents general
 !**/AGENT.md
-
-# claude code
 !**/CLAUDE*.md
 
 # allowlist details: .claude/.gitignore
 !.claude/
-!**/CLAUDE*.md
-!.claude/
-!.claude/agents/
-!.claude/agents/**
-!.claude/rules/
-!.claude/rules/**
-!.claude/commands/
-!.claude/commands/**
+!.claude/**/
+!.claude/**/*.md
+
 
 ##  Editor
 #   VSCode
 !.vscode/
+!.vscode/**/
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/*.code-snippets
+
+# cspell settings, dictionaries
 !.vscode/cspell*
-!.vscode/cspell*/**
+!.vscode/cspell*/**/
+!.vscode/cspell*/**/*.dic
+
+## ----------------------------------------------------------------
+##   Project Specific
+!/articles/
+!/articles/**/
+!/articles/**/*.md
+
+!/books/
+!/books/**/
+!/books/**/*.md
+
+# image, graph,... for articles
+!/images/
+!/images/**/
+!/images/**/
+!/images/**/*.png
+!/images/**/*.jpg
+!/images/**/*.gif
+!/images/**/*.svg
 
 
-##  Git
+## ---------------------------------------------------------------
+##   Allow settings/ignore
+
+
+# Allow settings
+!**/settings.json
+**/*.local.*
+
 # allow all gitignore
 !**/.gitignore
+!**/*ignore
 
 
-### Repository Specific Settings
-# articles
-!articles/
-!articles/**
-!articles/**/*.md
-
-# images
-!images/
-!images/**
-!images/**/*.jpg
-!images/**/*.png
-!images/**/*.gif
-
-
-
-## Deny rules (keep last)
-# default deny rules
+## ---------------------------------------------------------------
+##  Re-exclude: secrets and generated files
+##  Must stay last: these rules undo the broad allow rules above
 
 #   OS specific files
 .DS_Store
@@ -133,7 +151,7 @@ thumbs.db
 **/*~
 **/*.tmp
 **/*.swp
-# **/*.lock
+# **/*.lock # track *.lock
 
 #   session files
 **/*session.json
@@ -153,10 +171,18 @@ thumbs.db
 **/*api-key*
 **/*api_key*
 
-#   temporary directories
+# temporary directories
 **/temp
 **/tmp
 
-#   node
+# node
 **/node_modules/
+**/dist/
 **/.pnpm-store/
+
+# Beads / Dolt files (added by bd init)
+!.beads/
+!.beads/**/
+!.beads/config.yaml
+!.beads/issues.jsonl
+!.beads/**/SKILL.md
