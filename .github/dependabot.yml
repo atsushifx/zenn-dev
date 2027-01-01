@@ -1,0 +1,49 @@
+# src: .github/dependabot.yml
+# @(#) : dependabot configuration
+#
+# Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
+#
+# This software is released under the MIT License.
+# https://opensource.org/licenses/MIT
+
+version: 2
+
+updates:
+  # GitHub Actions: security updates only
+  - package-ecosystem: github-actions
+    directory: "/"
+
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Asia/Tokyo
+
+    # Version updates are managed by Renovate
+    open-pull-requests-limit: 0
+
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  # npm: security updates only
+  - package-ecosystem: npm
+    directories:
+      - "/"
+
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Asia/Tokyo
+
+    # Version updates are managed by Renovate
+    open-pull-requests-limit: 0
+
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"

@@ -1,10 +1,11 @@
-// src: ./dprint.jsonc
+// src: dprint.jsonc
 // @(#) : dprint configuration for project formatting
 //
-// Copyright (c) 2025- atsushifx <https://github.com/atsushifx>
+// Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 //
 // This software is released under the MIT License.
 // https://opensource.org/licenses/MIT
+
 {
   "$schema": "https://dprint.dev/schemas/v0.json",
   // Global settings
@@ -14,39 +15,49 @@
   "newLineKind": "lf",
   // Include/Exclude patterns
   "includes": [
-    // Programming languages
+    // --  Shell Scripts
+    // bash
+    "**/*.sh",
+    "**/*.bash",
+    // --  Programming languages
+    // typescript/javascript
     "**/*.js",
     "**/*.ts",
-    // Config files
+    // --  Config files
     "**/*.json",
     "**/*.jsonc",
     "**/*.yml",
     "**/*.yaml",
     "**/*.toml",
-    // Documents
+    // --  Documents
     "**/*.md",
+    "**/*.mdx",
   ],
   "excludes": [
+    // Node.js modules and build artifacts
     "**/node_modules/**",
-    "**/*lock",
     "**/lib/**",
     "**/module/**",
     "**/dist/**",
-    //
+    // ShellSpec files (shfmt flattens Describe/It/End block indentation)
+    "**/*.spec.sh",
+    // lock files
+    "**/*lock",
     "**lock.*",
     // Documents
-    "CONTRIBUTING**.md",
-    "CODE_OF_CONDUCT**.md",
+    "CONTRIBUTING*.md",
+    "CODE_OF_CONDUCT*.md",
   ],
   // Plugins
   "plugins": [
-    "npm:@dprint/typescript@0.99.1",
-    "npm:@dprint/json@0.26.0",
-    "npm:@dprint/markdown@0.29.0",
+    "npm:@dprint/typescript@0.104.2",
+    "npm:@dprint/json@0.28.4",
+    "npm:@dprint/markdown@0.31.1",
     "npm:dprint-plugin-yaml@0.6.0",
-    "npm:@dprint/toml@0.10.0",
+    "npm:@dprint/toml@0.11.3",
+    "npm:@dprint/shfmt@0.4.0",
   ],
-  // Language-specific settings
+  // -- Language-specific settings
   "typescript": {
     "indentWidth": 2,
     "useTabs": false,
@@ -56,9 +67,29 @@
     "arrowFunction.useParentheses": "force",
     "trailingCommas": "onlyMultiLine",
   },
+  "shfmt": {
+    "binaryNextLine": true,
+    "switchCaseIndent": true,
+    "spaceRedirects": true,
+    "simplify": true,
+    "functionNextLine": false,
+    "minify": false,
+  },
+  // -- Configuration Files
   "json": {},
   "markdown": {
+    "associations": [
+      "**/*.md",
+      "**/*.mdx",
+    ],
     "emphasisKind": "asterisks",
+    // Leave shell code blocks as written (shfmt breaks snippets in docs)
+    "tags": {
+      "bash": "txt",
+      "sh": "txt",
+      "shell": "txt",
+      "zsh": "txt",
+    },
   },
   "yaml": {},
 }
