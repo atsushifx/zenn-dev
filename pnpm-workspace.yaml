@@ -1,0 +1,3 @@
+# security overrides: remove when cheerio requires the patched majors
+overrides:
+  css-what: ^8.1.0
